@@ -40,6 +40,11 @@
 //!         * This type implements a simple counter that generates no further statistics.  It can be
 //!           used for counting events, for example.
 //!
+//!     * Binomial
+//!         * This type counts a stream of true-false events.  It can be used to count total
+//!           operations and failed operations, for example.  The output is the total number of
+//!           events seen, the number of true events, and the percentage of true events vs the total.
+//!
 //! * Basic Time Statistics Types
 //!     * The base unit of time for displaying statistics is 1 nanosecond.
 //!       Summary statistics like the variance and skewness are based on units
@@ -192,6 +197,7 @@ pub mod float_window;
 pub mod float_hier;
 
 pub mod counter;
+pub mod binomial;
 pub mod arc_sets;
 pub mod rc_sets;
 pub mod hier;
@@ -840,6 +846,10 @@ pub trait Rustics {
     fn record_interval(&mut self, timer: &mut TimerBox);
                                              // Add a time sample ending now
 
+    /// Records a binary (boolean) event.
+
+    fn record_bin(&mut self, pass: bool);
+
     /// Returns the name passed on instance creation.
 
     fn name(&self) -> String;
@@ -1089,7 +1099,7 @@ mod tests {
 
                 assert!(pass);
             } else if self.fail_on_overage {
-                panic!("CheckPrinter:  too many lines");
+                panic!("Rustics::CheckPrinter:  too many lines");
             } else {
                 if self.verbose {
                     println!(" *** CheckPrinter: ignoring extra lines");

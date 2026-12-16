@@ -212,6 +212,10 @@ impl Rustics for RunningTime {
         self.running_integer.record_i64(interval);
     }
 
+    fn record_bin(&mut self, _pass: bool) {
+        panic!("Rustics::RunningTime:  binary events are not permitted.");
+    }
+
     fn name(&self) -> String {
         self.running_integer.name()
     }
@@ -463,6 +467,15 @@ pub mod tests {
         let mut stat  = RunningTime::new("Panic Test", timer, &None);
 
         let _ = stat.record_f64(1.0);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_record_bin_test() {
+        let     timer = continuing_box();
+        let mut stat  = RunningTime::new("Panic Test", timer, &None);
+
+        stat.record_bin(true);
     }
 
     #[test]

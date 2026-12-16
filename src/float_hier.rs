@@ -322,7 +322,7 @@ impl HierGenerator for FloatHier {
     }
 
     fn hz(&self) -> u128 {
-        panic!("FloatHier::hz:  not supported");
+        panic!("Rustics::FloatHier::hz:  not supported");
     }
 }
 

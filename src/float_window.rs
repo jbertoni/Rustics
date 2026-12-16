@@ -144,7 +144,7 @@ impl FloatWindow {
     pub fn new(name: &str, window_size: usize, print_opts: &PrintOption)
             -> FloatWindow {
         if window_size == 0 {
-            panic!("The window size is zero.");
+            panic!("Rustics::FloatWindow::  The window size is zero.");
         }
 
         let (printer, title, units, _histo_opts) = parse_print_opts(print_opts, name);
@@ -283,6 +283,7 @@ impl FloatWindow {
         let log_mode   = 0;
         let mode_value = self.histogram.borrow().mode_value();
         let units      = self.units.clone();
+        let pass       = 0;
 
         let mean;
         let variance;
@@ -305,7 +306,8 @@ impl FloatWindow {
 
         Printable {
             n,         nans,  infinities,  min_i64,   max_i64,   min_f64,    max_f64,
-            log_mode,  mean,  variance,    skewness,  kurtosis,  mode_value,  units
+            log_mode,  mean,  variance,    skewness,  kurtosis,  mode_value,  units,
+            pass
         }
     }
 }
@@ -347,6 +349,10 @@ impl Rustics for FloatWindow {
         panic!("Rustics::FloatWindow:  time intervals are not permitted.");
     }
 
+    fn record_bin(&mut self, _pass: bool) {
+        panic!("Rustics::FloatWindow::record_bin:  not supported");
+    }
+
     fn name(&self) -> String {
         self.name.clone()
     }
@@ -364,7 +370,7 @@ impl Rustics for FloatWindow {
     }
 
     fn log_mode(&self) -> isize {
-        panic!("FloatWindow::log_mode:  log_mode not supported");
+        panic!("Rustics::FloatWindow::log_mode:  log_mode not supported");
     }
 
     fn mean(&self) -> f64 {
@@ -425,11 +431,11 @@ impl Rustics for FloatWindow {
     }
 
     fn min_i64(&self) -> i64 {
-        panic!("FloatWindow::min_i64:  not supported");
+        panic!("Rustics::FloatWindow::min_i64:  not supported");
     }
 
     fn max_i64(&self) -> i64 {
-        panic!("FloatWindow::max_i64:  not supported");
+        panic!("Rustics::FloatWindow::max_i64:  not supported");
     }
 
     fn precompute(&mut self) {
@@ -787,6 +793,14 @@ mod tests {
         let mut stats = FloatWindow::new("Fail", 10, &None);
 
         stats.record_interval(&mut timer);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_record_bin_test() {
+        let mut stats = FloatWindow::new("Fail", 10, &None);
+
+        stats.record_bin(true);
     }
 
     #[test]

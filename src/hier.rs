@@ -93,8 +93,8 @@
 //!
 //!     // Now record some events with test data samples.
 //!
-//!     let mut events   = 0;
-//!     let auto_advance = auto_advance.unwrap();
+//!     let mut events       = 0;
+//!     let     auto_advance = auto_advance.unwrap();
 //!
 //!     for i in  0..auto_advance {
 //!         events += 1;
@@ -183,7 +183,7 @@
 //!             (Some(member), count)  =>
 //!                 { member }
 //!             (None,         count)  =>
-//!                 { panic!("The sum wasn't created"); }
+//!                 { panic!("Rustics::Hier::  The sum wasn't created"); }
 //!         };
 //!
 //!     let borrow  = hier_item!(sum);
@@ -207,6 +207,7 @@
 //!```
 
 use std::rc::Rc;
+use std::cell::RefCell;
 use std::any::Any;
 
 use super::Rustics;
@@ -223,7 +224,6 @@ use super::TimerBox;
 use super::window::Window;
 use super::printer_mut;
 use super::timer_mut;
-use std::cell::RefCell;
 
 pub type MemberRc    = Rc<RefCell<dyn HierMember   >>;
 pub type GeneratorRc = Rc<RefCell<dyn HierGenerator>>;
@@ -260,7 +260,7 @@ impl HierDescriptor {
         let auto_next = auto_next.unwrap_or(0);
 
         if auto_next < 0 {
-            panic!("HierDescriptor::new:  The auto_next value can't be negative.");
+            panic!("Rustics::HierDescriptor::new:  The auto_next value can't be negative.");
         }
 
         HierDescriptor { dimensions, auto_next }
@@ -287,7 +287,7 @@ pub struct HierDimension {
 impl HierDimension {
     pub fn new(period: usize, retention: usize) -> HierDimension {
         if retention < period {
-            panic!("HierDimension::new:  The retention count is too small.");
+            panic!("Rustics::HierDimension::new:  The retention count is too small.");
         }
 
         HierDimension { period, retention }
@@ -339,9 +339,9 @@ impl HierIndex {
 /// instance that is a sum of other instances.  It can be used in
 /// applications, as well, although the predefined functions probably
 /// cover most use cases.  This type is opaque from the point of view
-/// of the Hier code.  The HierGenerator make_exporter(), push(),
-/// and make_from_exporter() members provide the means for
-/// constructing and using a HierExporter instance.
+/// of the Hier code.  The HierGenerator make_exporter(), push(), and
+/// make_from_exporter() members provide the means for constructing and
+/// using a HierExporter instance.
 
 pub trait HierExporter {
     fn as_any    (&self)     -> &dyn Any;
@@ -382,8 +382,8 @@ pub trait HierGenerator {
     fn make_from_exporter(&self, name: &str, print_opts: &PrintOption, exports: ExporterRc)
             -> MemberRc;
 
-    fn make_window(&self, name: &str, window_size: usize, print_opts: &PrintOption)
-            -> Box<dyn Rustics>;
+    fn make_window   (&self, name: &str, window_size: usize, print_opts: &PrintOption)
+                        -> Box<dyn Rustics>;
 
     fn make_member   (&self, name: &str, print_opts: &PrintOption) -> MemberRc;
     fn make_exporter (&self) -> ExporterRc;
@@ -468,12 +468,12 @@ impl Hier {
         let mut stats         = Vec::with_capacity(dimensions.len());
 
         if dimensions.is_empty() {
-            panic!("Hier::new:  No dimensions were specified.");
+            panic!("Rustics::Hier::new:  No dimensions were specified.");
         }
 
         for i in 0..dimensions.len() - 1 {
             if dimensions[i].period < 2 {
-                panic!("Hier::new:  The period must be at least 2.");
+                panic!("Rustics::Hier::new:  The period must be at least 2.");
             }
         }
 
@@ -794,8 +794,7 @@ impl Hier {
         let     generator    = self.generator.borrow();
         let     exporter_rc  = generator.make_exporter();
         let mut exporter     = exporter_rc.borrow_mut();
-
-        let level = &self.stats[level];
+        let     level        = &self.stats[level];
 
         // Gather the list of Rustics instances to sum into a new
         // member.
@@ -926,6 +925,14 @@ impl Rustics for Hier {
         if let Some(window) = &mut self.window {
             window.record_time(time);
         }
+    }
+
+    fn record_bin(&mut self, pass: bool) {
+        let current = self.current();
+        let borrow  = hier_item_mut!(current);
+        let rustics = borrow.to_rustics_mut();
+        
+        rustics.record_bin(pass);
     }
 
     // We return the name and title of the Hier instance itself.

@@ -119,6 +119,7 @@ pub struct Printable {
     pub skewness:   f64,
     pub kurtosis:   f64,
     pub units:      Units,
+    pub pass:       u64,
 }
 
 impl Printable {
@@ -570,12 +571,13 @@ mod tests {
         let expected   = base.pow(log_mode as u32) as f64;
         let expected   = expected - expected / 4.0;
         let units      = Units::default();
+        let pass       = 0;
 
         let mut printable =
             Printable {
                 n,           nans,      infinities,  min_i64,   max_i64,   min_f64,
                 max_f64,     log_mode,  mean,        variance,  skewness,  kurtosis,
-                mode_value,  units
+                mode_value,  units, pass
             };
 
         println!("test_log_mode_to_time:  got {}, expected {}",

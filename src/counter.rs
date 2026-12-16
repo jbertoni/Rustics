@@ -105,7 +105,6 @@ impl Counter {
         let count = 0;
         let id    = usize::MAX;
 
-
         Counter { name, count, id, printer, title, units }
     }
 
@@ -123,14 +122,14 @@ impl Rustics for Counter {
 
     fn record_i64(&mut self, sample: i64) {
         if sample < 0 {
-            panic!("Counter::record_i64:  The sample is negative.");
+            panic!("Rustics::Counter::record_i64:  The sample is negative.");
         }
 
         self.count += sample;
     }
 
     fn record_f64(&mut self, _sample: f64) {
-        panic!("Counter::record_f64:  not supported");
+        panic!("Rustics::Counter::record_f64:  not supported");
     }
 
     /// Increments the counter by one.
@@ -145,11 +144,15 @@ impl Rustics for Counter {
     }
 
     fn record_time(&mut self, _sample: i64) {
-        panic!("Counter::record_time:  not supported");
+        panic!("Rustics::Counter::record_time:  not supported");
     }
 
     fn record_interval(&mut self, _timer: &mut TimerBox) {
-        panic!("Counter::record_interval:  not supported");
+        panic!("Rustics::Counter::record_interval:  not supported");
+    }
+
+    fn record_bin(&mut self, _pass: bool) {
+        panic!("Rustics::Counter::record_bin:  not supported");
     }
 
     fn name(&self) -> String {
@@ -169,27 +172,27 @@ impl Rustics for Counter {
     }
 
     fn log_mode(&self) -> isize {
-        panic!("Counter::log_mode:  not supported");
+        panic!("Rustics::Counter::log_mode:  not supported");
     }
 
     fn mean(&self) -> f64 {
-        panic!("Counter::mean:  not supported");
+        panic!("Rustics::Counter::mean:  not supported");
     }
 
     fn standard_deviation(&self) -> f64 {
-        panic!("Counter::standard_deviation:  not supported");
+        panic!("Rustics::Counter::standard_deviation:  not supported");
     }
 
     fn variance(&self) -> f64 {
-        panic!("Counter::variance:  not supported");
+        panic!("Rustics::Counter::variance:  not supported");
     }
 
     fn skewness(&self) -> f64 {
-        panic!("Counter::skewness:  not supported");
+        panic!("Rustics::Counter::skewness:  not supported");
     }
 
     fn kurtosis(&self) -> f64 {
-        panic!("Counter::kurtosis:  not supported");
+        panic!("Rustics::Counter::kurtosis:  not supported");
     }
 
     fn int_extremes(&self) -> bool {
@@ -201,19 +204,19 @@ impl Rustics for Counter {
     }
 
     fn min_i64(&self) -> i64 {
-        panic!("Counter::min_i64:  not supported");
+        panic!("Rustics::Counter::min_i64:  not supported");
     }
 
     fn min_f64(&self) -> f64 {
-        panic!("Counter::min_f64:  not supported");
+        panic!("Rustics::Counter::min_f64:  not supported");
     }
 
     fn max_i64(&self) -> i64 {
-        panic!("Counter::max_i64:  not supported");
+        panic!("Rustics::Counter::max_i64:  not supported");
     }
 
     fn max_f64(&self) -> f64 {
-        panic!("Counter::max_f64:  not supported");
+        panic!("Rustics::Counter::max_f64:  not supported");
     }
 
     fn precompute(&mut self) {
@@ -298,12 +301,13 @@ impl Rustics for Counter {
         let skewness   = 0.0;
         let kurtosis   = 0.0;
         let units      = self.units.clone();
+        let pass       = 0;
 
         let printable =
             Printable {
                 n,           nans,      infinities,  min_i64,   max_i64,   min_f64,
                 max_f64,     log_mode,  mean,        variance,  skewness,  kurtosis,
-                mode_value,  units
+                mode_value,  units,     pass
             };
 
         let log_histogram   = None;
@@ -423,6 +427,14 @@ mod tests {
         let mut counter = Counter::new("test counter", &None);
 
         counter.record_time(1);
+    }
+
+    #[test]
+    #[should_panic]
+    fn record_bin_panic_test() {
+        let mut counter = Counter::new("test counter", &None);
+
+        counter.record_bin(true);
     }
 
     #[test]

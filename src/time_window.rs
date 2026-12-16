@@ -172,6 +172,10 @@ impl Rustics for TimeWindow {
         self.integer_window.record_i64(interval);
     }
 
+    fn record_bin(&mut self, _pass: bool) {
+        panic!("Rustics::TimeWindow:  binary events are not permitted.");
+    }
+
     fn name(&self) -> String {
         self.integer_window.name()
     }
@@ -439,6 +443,16 @@ mod tests {
         let mut stat  = TimeWindow::new("Test Time Window", size, timer, &None);
 
         let _ = stat.record_f64(1.0);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_record_bin_test() {
+        let     size  = 200;
+        let     timer = continuing_box();
+        let mut stats = TimeWindow::new("Test Time Window", size, timer, &None);
+
+        stats.record_bin(true);
     }
 
     #[test]

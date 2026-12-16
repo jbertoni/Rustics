@@ -163,7 +163,7 @@ impl Crunched {
 impl IntegerWindow {
     pub fn new(name: &str, window_size: usize, print_opts: &PrintOption) -> IntegerWindow {
         if window_size == 0 {
-            panic!("The window size is zero.");
+            panic!("Rustics::IntegerWindow:  The window size is zero.");
         }
 
         let name          = String::from(name);
@@ -285,6 +285,7 @@ impl IntegerWindow {
         let log_mode   = self.log_histogram.borrow().log_mode() as i64;
         let mode_value = 0.0;
         let units      = self.units.clone();
+        let pass       = 0;
 
         let mean;
         let variance;
@@ -307,7 +308,8 @@ impl IntegerWindow {
 
         Printable {
             n,         nans,  infinities,  min_i64,   max_i64,   min_f64,    max_f64,
-            log_mode,  mean,  variance,    skewness,  kurtosis,  mode_value,  units
+            log_mode,  mean,  variance,    skewness,  kurtosis,  mode_value,  units,
+            pass
         }
     }
 
@@ -417,6 +419,10 @@ impl Rustics for IntegerWindow {
         panic!("Rustics::IntegerWindow:  time intervals are not permitted.");
     }
 
+    fn record_bin(&mut self, _pass: bool) {
+        panic!("Rustics::IntegerWindow:  binary events are not permitted.");
+    }
+
     fn name(&self) -> String {
         self.name.clone()
     }
@@ -499,11 +505,11 @@ impl Rustics for IntegerWindow {
     }
 
     fn min_f64(&self) -> f64 {
-        panic!("IntegerWindow:: min_f64 is not supported.");
+        panic!("Rustics::IntegerWindow:: min_f64 is not supported.");
     }
 
     fn max_f64(&self) -> f64 {
-        panic!("IntegerWindow:: max_f64 is not supported.");
+        panic!("Rustics::IntegerWindow:: max_f64 is not supported.");
     }
 
     fn min_i64(&self) -> i64 {
@@ -753,6 +759,14 @@ pub mod tests {
         let mut stats  = IntegerWindow::new(&"Test Statistics", 20, &None);
 
         stats.record_interval(&mut timer);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_record_bin_test() {
+        let mut stats = IntegerWindow::new(&"Test Statistics", 20, &None);
+
+        stats.record_bin(true);
     }
 
     #[test]

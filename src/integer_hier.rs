@@ -317,7 +317,7 @@ impl HierGenerator for IntegerHier {
     }
 
     fn hz(&self) -> u128 {
-        panic!("IntegerHier::hz:  not supported");
+        panic!("Rustics::IntegerHier::hz:  not supported");
     }
 }
 

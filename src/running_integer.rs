@@ -331,10 +331,12 @@ impl RunningInteger {
         let skewness    = self.skewness();
         let kurtosis    = self.kurtosis();
         let units       = self.units.clone();
+        let pass        = 0;
 
         Printable {
             n,         nans,  infinities,  min_i64,   max_i64,   min_f64,     max_f64,
-            log_mode,  mean,  variance,    skewness,  kurtosis,  mode_value,  units
+            log_mode,  mean,  variance,    skewness,  kurtosis,  mode_value,  units,
+            pass
         }
     }
 }
@@ -393,6 +395,10 @@ impl Rustics for RunningInteger {
 
     fn record_interval(&mut self, _timer: &mut TimerBox) {
         panic!("Rustics::RunningInteger:  time intervals are not permitted.");
+    }
+
+    fn record_bin(&mut self, _pass: bool) {
+        panic!("Rustics::RunningInteger:  binary events are not permitted.");
     }
 
     fn name(&self) -> String {
@@ -463,11 +469,11 @@ impl Rustics for RunningInteger {
     }
 
     fn min_f64(&self) -> f64 {
-        panic!("RunningInteger:: min_f64 is not supported.");
+        panic!("Rustics::RunningInteger: min_f64 is not supported.");
     }
 
     fn max_f64(&self) -> f64 {
-        panic!("RunningInteger:: max_f64 is not supported.");
+        panic!("Rustics::RunningInteger: max_f64 is not supported.");
     }
 
     fn clear(&mut self) {
@@ -719,6 +725,14 @@ mod tests {
         let mut stats = RunningInteger::new("Panic Test", &None);
 
         stats.record_interval(&mut timer);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_record_bin_test() {
+        let mut stats = RunningInteger::new("Panic Test", &None);
+
+        stats.record_bin(true);
     }
 
     #[test]

@@ -285,10 +285,12 @@ impl RunningFloat {
         let skewness   = self.skewness();
         let kurtosis   = self.kurtosis();
         let units      = self.units.clone();
+        let pass       = 0;
 
         Printable {
             n,         nans,  infinities,  min_i64,   max_i64,   min_f64,  max_f64,
-            log_mode,  mean,  variance,    skewness,  kurtosis,  units,    mode_value
+            log_mode,  mean,  variance,    skewness,  kurtosis,  units,    mode_value,
+            pass
         }
     }
 
@@ -334,7 +336,7 @@ impl RunningFloat {
 
 impl Rustics for RunningFloat {
     fn record_i64(&mut self, _sample: i64) {
-        panic!("RunningFloat::record_i64: not supported");
+        panic!("Rustics::RunningFloat::record_i64: not supported");
     }
 
     /// Records an f64 sample.  NaN and infinite values are counted
@@ -385,19 +387,23 @@ impl Rustics for RunningFloat {
     }
 
     fn record_event(&mut self) {
-        panic!("RunningFloat::record_event: not supported");
+        panic!("Rustics::RunningFloat::record_event: not supported");
     }
 
     fn record_event_report(&mut self) -> i64 {
-        panic!("RunningFloat::record_event_report: not supported");
+        panic!("Rustics::RunningFloat::record_event_report: not supported");
     }
 
     fn record_time(&mut self, _sample: i64) {
-        panic!("RunningFloat::record_time: not supported");
+        panic!("Rustics::RunningFloat::record_time: not supported");
     }
 
     fn record_interval(&mut self, _timer: &mut TimerBox) {
-        panic!("RunningFloat::record_interval: not supported");
+        panic!("Rustics::RunningFloat::record_interval: not supported");
+    }
+
+    fn record_bin(&mut self, _pass: bool) {
+        panic!("Rustics::RunningFloat:  binary events are not permitted.");
     }
 
     fn name(&self) -> String {
@@ -417,7 +423,7 @@ impl Rustics for RunningFloat {
     }
 
     fn log_mode(&self) -> isize {
-        panic!("RunningFloat:: log_mode not supported");
+        panic!("Rustics::RunningFloat: log_mode not supported");
     }
 
     fn mean(&self) -> f64 {
@@ -457,7 +463,7 @@ impl Rustics for RunningFloat {
     }
 
     fn min_i64(&self) -> i64 {
-        panic!("RunningFloat::min_i64: not supported");
+        panic!("Rustics::RunningFloat::min_i64: not supported");
     }
 
     fn min_f64(&self) -> f64 {
@@ -465,7 +471,7 @@ impl Rustics for RunningFloat {
     }
 
     fn max_i64(&self) -> i64 {
-        panic!("RunningFloat::max_i64: not supported");
+        panic!("Rustics::RunningFloat::max_i64: not supported");
     }
 
     fn max_f64(&self) -> f64 {
@@ -761,6 +767,14 @@ mod tests {
         let mut timer = continuing_box();
 
         float.record_interval(&mut timer);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_record_bin_test() {
+        let mut float = RunningFloat::new("Test Statistic", &None);
+
+        float.record_bin(true);
     }
 
     #[test]

@@ -9,7 +9,7 @@
 //! ## Type
 //!
 //! * Binomial
-//!     * Binomial implements a counter for a stream of true-false event values.
+//!     * Binomial implements a set of counters for a stream of true-false event values.
 //!
 //!     * It can be used to keep track of successful vs unsuccessful operations,
 //!       for example.

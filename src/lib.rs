@@ -870,6 +870,10 @@ pub trait Rustics {
 
     fn count(&self) -> u64;
 
+    /// Returns the number of "true" values in a stream of true-false events.
+
+    fn pass(&self) -> u64;
+
     /// Returns the most common pseudo-log seen in the data samples.  This
     /// method is supported only for integer and time types.
 

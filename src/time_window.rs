@@ -192,6 +192,10 @@ impl Rustics for TimeWindow {
         self.integer_window.count()
     }
 
+    fn pass(&self) -> u64 {
+        panic!("Rustics::TimeWindow::pass:  not supported");
+    }
+
     fn log_mode(&self) -> isize {
         self.integer_window.log_mode()
     }
@@ -447,12 +451,22 @@ mod tests {
 
     #[test]
     #[should_panic]
-    fn test_record_bin_test() {
+    fn test_record_bin() {
         let     size  = 200;
         let     timer = continuing_box();
         let mut stats = TimeWindow::new("Test Time Window", size, timer, &None);
 
         stats.record_bin(true);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_pass() {
+        let size  = 200;
+        let timer = continuing_box();
+        let stats = TimeWindow::new("Test Time Window", size, timer, &None);
+
+        let _ = stats.pass();
     }
 
     #[test]

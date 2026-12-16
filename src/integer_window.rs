@@ -439,6 +439,10 @@ impl Rustics for IntegerWindow {
         self.vector.len() as u64
     }
 
+    fn pass(&self) -> u64 {
+        panic!("Rustics::IntegerWindow::pass:  not supported");
+    }
+
     fn log_mode(&self) -> isize {
         self.log_histogram.borrow().log_mode()
     }
@@ -505,11 +509,11 @@ impl Rustics for IntegerWindow {
     }
 
     fn min_f64(&self) -> f64 {
-        panic!("Rustics::IntegerWindow:: min_f64 is not supported.");
+        panic!("Rustics::IntegerWindow: min_f64 is not supported.");
     }
 
     fn max_f64(&self) -> f64 {
-        panic!("Rustics::IntegerWindow:: max_f64 is not supported.");
+        panic!("Rustics::IntegerWindow: max_f64 is not supported.");
     }
 
     fn min_i64(&self) -> i64 {
@@ -763,10 +767,18 @@ pub mod tests {
 
     #[test]
     #[should_panic]
-    fn test_record_bin_test() {
+    fn test_record_bin() {
         let mut stats = IntegerWindow::new(&"Test Statistics", 20, &None);
 
         stats.record_bin(true);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_pass_test() {
+        let stats = IntegerWindow::new(&"Test Statistics", 20, &None);
+
+        let _ = stats.pass();
     }
 
     #[test]

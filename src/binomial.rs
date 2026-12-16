@@ -84,13 +84,6 @@ impl Binomial {
     pub fn set_units(&mut self, units: Units) {
         self.units = units;
     }
-
-    // For testing
-
-    #[cfg(test)]
-    pub fn pass(&self) -> u64 {
-        self.pass as u64
-    }
 }
 
 impl Rustics for Binomial {
@@ -137,6 +130,10 @@ impl Rustics for Binomial {
 
     fn count(&self) -> u64 {
         self.total as u64
+    }
+
+    fn pass(&self) -> u64 {
+        self.pass as u64
     }
 
     fn log_mode(&self) -> isize {

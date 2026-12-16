@@ -144,7 +144,7 @@ impl FloatWindow {
     pub fn new(name: &str, window_size: usize, print_opts: &PrintOption)
             -> FloatWindow {
         if window_size == 0 {
-            panic!("Rustics::FloatWindow::  The window size is zero.");
+            panic!("Rustics::FloatWindow:  The window size is zero.");
         }
 
         let (printer, title, units, _histo_opts) = parse_print_opts(print_opts, name);
@@ -367,6 +367,10 @@ impl Rustics for FloatWindow {
 
     fn count(&self) -> u64 {
         self.vector.len() as u64
+    }
+
+    fn pass(&self) -> u64 {
+        panic!("Rustics::FloatWindow::pass:  not supported");
     }
 
     fn log_mode(&self) -> isize {
@@ -797,10 +801,18 @@ mod tests {
 
     #[test]
     #[should_panic]
-    fn test_record_bin_test() {
+    fn test_record_bin() {
         let mut stats = FloatWindow::new("Fail", 10, &None);
 
         stats.record_bin(true);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_pass_test() {
+        let stats = FloatWindow::new("Fail", 10, &None);
+
+        let _ = stats.pass();
     }
 
     #[test]

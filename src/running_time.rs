@@ -232,6 +232,10 @@ impl Rustics for RunningTime {
         self.running_integer.count()
     }
 
+    fn pass(&self) -> u64 {
+        panic!("Rustics::Counter::pass:  not supported");
+    }
+
     fn log_mode(&self) -> isize {
         self.running_integer.log_mode()
     }
@@ -471,11 +475,20 @@ pub mod tests {
 
     #[test]
     #[should_panic]
-    fn test_record_bin_test() {
+    fn test_record_bin() {
         let     timer = continuing_box();
         let mut stat  = RunningTime::new("Panic Test", timer, &None);
 
         stat.record_bin(true);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_pass() {
+        let timer = continuing_box();
+        let stats  = RunningTime::new("Panic Test", timer, &None);
+
+        let _ = stats.pass();
     }
 
     #[test]

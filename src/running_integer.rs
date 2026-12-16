@@ -417,6 +417,10 @@ impl Rustics for RunningInteger {
         self.count
     }
 
+    fn pass(&self) -> u64 {
+        panic!("Rustics::RunningInteger::pass:  not supported");
+    }
+
     fn log_mode(&self) -> isize {
         self.histogram.borrow().log_mode()
     }
@@ -729,10 +733,18 @@ mod tests {
 
     #[test]
     #[should_panic]
-    fn test_record_bin_test() {
+    fn test_record_bin() {
         let mut stats = RunningInteger::new("Panic Test", &None);
 
         stats.record_bin(true);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_pass() {
+        let stats = RunningInteger::new("Panic Test", &None);
+
+        let _ = stats.pass();
     }
 
     #[test]

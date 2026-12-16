@@ -171,6 +171,10 @@ impl Rustics for Counter {
         self.count as u64
     }
 
+    fn pass(&self) -> u64 {
+        panic!("Rustics::Counter::pass:  not supported");
+    }
+
     fn log_mode(&self) -> isize {
         panic!("Rustics::Counter::log_mode:  not supported");
     }
@@ -435,6 +439,14 @@ mod tests {
         let mut counter = Counter::new("test counter", &None);
 
         counter.record_bin(true);
+    }
+
+    #[test]
+    #[should_panic]
+    fn pass_panic_test() {
+        let counter = Counter::new("test counter", &None);
+
+        let _ = counter.pass();
     }
 
     #[test]

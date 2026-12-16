@@ -422,6 +422,10 @@ impl Rustics for RunningFloat {
         self.count
     }
 
+    fn pass(&self) -> u64 {
+        panic!("Rustics::RunningFloat::pass:  not supported");
+    }
+
     fn log_mode(&self) -> isize {
         panic!("Rustics::RunningFloat: log_mode not supported");
     }
@@ -771,10 +775,18 @@ mod tests {
 
     #[test]
     #[should_panic]
-    fn test_record_bin_test() {
+    fn test_record_bin() {
         let mut float = RunningFloat::new("Test Statistic", &None);
 
         float.record_bin(true);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_pass() {
+        let stats = RunningFloat::new("Test Statistic", &None);
+
+        let _ = stats.pass();
     }
 
     #[test]

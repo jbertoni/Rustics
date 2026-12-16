@@ -183,7 +183,7 @@
 //!             (Some(member), count)  =>
 //!                 { member }
 //!             (None,         count)  =>
-//!                 { panic!("Rustics::Hier::  The sum wasn't created"); }
+//!                 { panic!("Rustics::Hier:  The sum wasn't created"); }
 //!         };
 //!
 //!     let borrow  = hier_item!(sum);
@@ -959,6 +959,10 @@ impl Rustics for Hier {
 
             rustics.count()
         }
+    }
+
+    fn pass(&self) -> u64 {
+        panic!("Rustics::Hier::pass:  not supported");
     }
 
     fn log_mode(&self) -> isize {
@@ -2117,6 +2121,14 @@ pub mod tests {
         let export = integer_hier.export_stats();
 
         assert!(export.printable.n == 0);
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_pass() {
+        let integer_hier = make_test_hier(100, Some(200), None);
+
+        let _ = integer_hier.pass();
     }
 
     #[test]

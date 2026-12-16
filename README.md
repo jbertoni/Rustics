@@ -21,7 +21,9 @@ module for information on timers and to see some sample implementations.
 
 In addition to the more detailed statistics types, the library supports a
 simple counter for which no other statistics are generated.  This can be
-useful for counting events, for example.
+useful for counting events, for example.  There also is a statistics type
+for a stream of true-false events.  This type can be used to keep track
+of total operations and failed operations, for example.
 
 This library also implements a form of hierarchical statistics.  The
 hierarchical statistics combine sets of Rustics instances into single

@@ -41,7 +41,7 @@
 //!           used for counting events, for example.
 //!
 //!     * Binomial
-//!         * This type counts a stream of true-false events.  It can be used to count total
+//!         * This type summarizes a stream of true-false events.  It can be used to count total
 //!           operations and failed operations, for example.  The output is the total number of
 //!           events seen, the number of true events, and the percentage of true events vs the total.
 //!
